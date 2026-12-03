@@ -138,7 +138,7 @@ function gcal(e) {
 }
 function vCal() {
   const first = new Date(calYM.y, calYM.m, 1), days = new Date(calYM.y, calYM.m + 1, 0).getDate();
-  const by = {}; const dupDue = (e) => /^מועד הגשה/.test(e.t) && D.tasks.some((t) => t.c === e.c && t.title.includes(e.t.replace(/^מועד הגשה:\s*/, '').trim()) && t.due.slice(0, 10) === e.s.slice(0, 10));
+  const by = {}; const dupDue = (e) => /^מועד הגשה/.test(e.t) && D.tasks.some((t) => t.c === e.c && t.due.slice(0, 10) === e.s.slice(0, 10));
   const allEv = [...D.events.filter((e) => !dupDue(e)), ...D.tasks.map((t) => ({ id: 'due-' + (t.id || t.title), s: t.due, c: t.c, t: '📌 הגשה: ' + t.title, k: 'due', tid: t.id || t.title, done: t.done }))];
   allEv.forEach((e) => { (by[e.s.slice(0, 10)] = by[e.s.slice(0, 10)] || []).push(e); });
   let cells = ''; for (let i = 0; i < first.getDay(); i++) cells += '<div></div>';
