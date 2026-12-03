@@ -110,8 +110,7 @@ function vHome() {
   const exams = D.exams.filter((x) => P(x.when) >= NOW).sort((a, b) => a.when.localeCompare(b.when)).slice(0, 4);
   const evs = D.events.filter((e) => P(e.e || e.s) >= NOW && e.k !== 'exam').sort((a, b) => a.s.localeCompare(b.s)).slice(0, 8);
   const msgs = [...D.messages].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const sch = schOpenCount();
-  return `${hero()}${sch ? `<button class="schban" data-tab="schol">🎓 ${sch}</button>` : ''}<h2><small>מה פתוח</small>הגשות פתוחות</h2>${openTasks().map(taskCard).join('') || '<p class="muted">אין הגשות פתוחות.</p>'}
+  return `${hero()}<h2><small>מה פתוח</small>הגשות פתוחות</h2>${openTasks().map(taskCard).join('') || '<p class="muted">אין הגשות פתוחות.</p>'}
   <h2><small>הקרוב</small>השבוע הקרוב</h2>${evs.map((e) => item(e.c, e.t, e.e ? `${dateLabel(e.s)}, ${hm(P(e.s))} עד ${hm(P(e.e))}` : dateTime(e.s))).join('')}
   <h2><small>מהמרצים</small>הודעות אחרונות</h2>${msgs.map((m) => item(m.c, m.subj, `${m.from_}, ${dateLabel(m.date)}`, '', m.url)).join('')}
   <h2><small>בחינות</small>בחינות קרובות</h2>${exams.map((x) => item(x.c, x.kind, dateTime(x.when), '<span class="ok">רשומה</span>')).join('')}`;
