@@ -121,6 +121,7 @@ function vTasks() {
   return `<h2><small>מתעדכן מ-Moodle</small>הגשות</h2>${chips('tasks')}${shown.map(taskCard).join('')}
   <div class="note">בקורס מכניקת זורמים מופיעות 6 מטלות עם תאריכי הגשה מאביב 2026. כנראה נשאר מהשנה שעברה, ולכן הן לא נספרות כאן.</div>
   <h2><small>סימון שלך</small>סימנתי שהגשתי</h2>${checklist('subs', sd.subs)}<p class="muted" style="font-size:13px">הסימון כאן שלך בלבד. הסטטוס האמיתי מתעדכן מ-Moodle בכל רענון.</p>
+  <h2><small>משוואות דיפרנציאליות</small>תרגילי WebWork שסיימתי</h2>${checklist('webww', [])}<p class="muted" style="font-size:13px">מוסיפה כל תרגיל מחשב שסיימת ומסמנת. נשמר בטלפון שלך בלבד.</p>
   <h2><small>שלך, אפשר לסמן ולהוסיף</small>המשימות שלי לפי קורס</h2>${D.courses.map((c) => `<div class="tl" style="--cc:${c.color}"><h3>${dot(c.id)}${esc(c.name)}</h3>${checklist('t-' + c.id, taskSeed(c.id))}</div>`).join('')}`;
 }
 function taskSeed(cid) {
