@@ -191,7 +191,7 @@ function vPlan() {
 }
 function vMsg() {
   const shown = D.messages.filter((m) => filt.msg === 'all' || m.c === filt.msg).sort((a, b) => b.date.localeCompare(a.date));
-  return `<h2><small>מתעדכן מ-Moodle</small>הודעות מהמרצים</h2>${chips('msg')}${shown.map((m) => item(m.c, m.subj, `${m.from_}, ${dateLabel(m.date)}`, '', m.url, `<div class="n ${m.body ? '' : 'muted'}">${esc(m.body || 'את תוכן ההודעה אפשר לקרוא ב-Moodle.')}</div>`)).join('') || '<p class="muted">אין הודעות בקורס הזה.</p>'}`;
+  return `<h2><small>${D.asof && D.asof.messages ? 'נכון ל-' + esc(D.asof.messages) + ', אם חסרה הודעה אפשר לבדוק ב-Moodle' : 'מתעדכן מ-Moodle'}</small>הודעות מהמרצים</h2>${chips('msg')}${shown.map((m) => item(m.c, m.subj, `${m.from_}, ${dateLabel(m.date)}`, '', m.url, `<div class="n ${m.body ? '' : 'muted'}">${esc(m.body || 'את תוכן ההודעה אפשר לקרוא ב-Moodle.')}</div>`)).join('') || '<p class="muted">אין הודעות בקורס הזה.</p>'}`;
 }
 function vMat() {
   return `<h2><small>מתעדכן מ-Moodle</small>חומרי לימוד</h2>${chips('mat')}${D.courses.filter((c) => filt.mat === 'all' || c.id === filt.mat).map((c) => `<div class="tl" style="--cc:${c.color}"><h3>${dot(c.id)}<a href="${esc(c.moodle)}" target="_blank" rel="noopener">${esc(c.name)}</a></h3><div class="m">${esc(c.lect)}</div>${c.mats.map((s) => `<details class="sec"><summary>${esc(s.s)} <span class="muted">&nbsp;(${s.i.length})</span></summary><ul>${s.i.map((it) => `<li><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.n)}</a> <span class="muted">${esc(it.k)}</span></li>`).join('')}</ul></details>`).join('')}</div>`).join('')}`;
